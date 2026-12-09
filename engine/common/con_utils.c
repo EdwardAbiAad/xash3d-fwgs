@@ -156,8 +156,8 @@ int Cmd_ListMaps( search_t *t, char *lastmapname, size_t len, qboolean silent )
 			{
 			case 1: Q_strncpy( version_description, "XashXT old format", sizeof( version_description )); break;
 			case 2: Q_strncpy( version_description, "Paranoia 2: Savior", sizeof( version_description )); break;
-			case 4: Q_strncpy( version_description, "Half-Life extended", sizeof( version_description )); break;
-			default: Q_strncpy( version_description, "Half-Life", sizeof( version_description )); break;
+			case 4: Q_strncpy( version_description, "GoldSrc extended", sizeof( version_description )); break;
+			default: Q_strncpy( version_description, "GoldSrc", sizeof( version_description )); break;
 			}
 			break;
 		default:	Q_strncpy( version_description, "??", sizeof( version_description )); break;
