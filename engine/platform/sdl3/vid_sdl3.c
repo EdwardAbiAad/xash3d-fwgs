@@ -80,18 +80,19 @@ static void VID_SetWindowIcon( SDL_Window *hWnd )
 	{
 		SDL_Surface *surface = SDL_CreateSurfaceFrom( icon->width, icon->height, SDL_PIXELFORMAT_RGBA8888, icon->buffer, 4 * icon->width );
 
-		FS_FreeImage( icon );
-
+		// the surface borrows icon->buffer, so free the image only after SDL is done with it
 		if( surface )
 		{
 			if( !SDL_SetWindowIcon( hWnd, surface ))
 				Con_PrintSDLError( "SDL_SetWindowIcon" );
 
 			SDL_DestroySurface( surface );
+			FS_FreeImage( icon );
 			return;
 		}
 
 		Con_PrintSDLError( "SDL_CreateSurfaceFrom" );
+		FS_FreeImage( icon );
 	}
 
 	// ICO support only for Win32
