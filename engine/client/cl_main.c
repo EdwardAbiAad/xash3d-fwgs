@@ -3963,6 +3963,8 @@ static void CL_InitLocal( void )
 	Cmd_AddCommand( "richpresence_update", Cmd_Null_f, "compatibility command, does nothing" );
 
 	Cmd_AddCommand( "cl_list_messages", CL_ListMessages_f, "list registered user messages" );
+
+	CL_InitUpdate(); // BLACKLINE: bl_version, bl_update_check, bl_update_install
 }
 
 //============================================================================
